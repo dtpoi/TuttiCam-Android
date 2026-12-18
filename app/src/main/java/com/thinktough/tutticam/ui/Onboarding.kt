@@ -131,7 +131,7 @@ private fun PermissionsPage() {
     fun granted(permission: String) = context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { tick++ }
     val camera = remember(tick) { granted(Manifest.permission.CAMERA) }
-    val location = remember(tick) { granted(Manifest.permission.ACCESS_FINE_LOCATION) || granted(Manifest.permission.ACCESS_COARSE_LOCATION) }
+    val location = remember(tick) { granted(Manifest.permission.ACCESS_FINE_LOCATION) }
     val storage = remember(tick) { granted(Manifest.permission.WRITE_EXTERNAL_STORAGE) }
     Header(stringResource(R.string.permissions_title), stringResource(R.string.permissions_subtitle))
     PermissionRow(Icons.Rounded.CameraAlt, R.string.permission_camera, R.string.permission_camera_detail, required = true,

@@ -39,7 +39,7 @@
     <string name="permissions_subtitle">Optional permissions aren\'t required, and you can change them later in system settings</string>
     <string name="permission_camera">Camera</string>
     <string name="permission_camera_detail">Needed to take photos</string>
-    <string name="permission_location">Location</string>
+    <string name="permission_location">Precise location</string>
     <string name="permission_location_detail">Writes where each photo was taken into its GPS info</string>
     <string name="permission_storage">Storage</string>
     <string name="permission_storage_detail">Saves photos to the Documents/TuttiCam folder</string>
@@ -323,6 +323,8 @@
     <string name="section_photo_info">Photo Info</string>
     <string name="write_location">Write GPS to Photos</string>
     <string name="allow_location">Allow Location</string>
+    <string name="allow_precise_location">Allow precise location</string>
+    <string name="approximate_location_note">Only approximate location is allowed. Nearby photos may share the same coordinates.</string>
     <string name="write_attitude">Write Gyro Attitude to Metadata</string>
     <string name="write_photo_json">Export Photo Gyro Data</string>
     <string name="photo_info_note">Takes effect only where each device allows the permission. Location is written only into the photos and never uploaded. Gyro data is saved as a JSON file with the photo\'s name.</string>

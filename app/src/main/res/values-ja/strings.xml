@@ -39,7 +39,7 @@
     <string name="permissions_subtitle">任意の許可はオフのままでも使えます。あとからシステム設定で変更できます</string>
     <string name="permission_camera">カメラ</string>
     <string name="permission_camera_detail">撮影に必要です</string>
-    <string name="permission_location">位置情報</string>
+    <string name="permission_location">正確な位置情報</string>
     <string name="permission_location_detail">撮影場所を写真の GPS 情報に書き込みます</string>
     <string name="permission_storage">ストレージ</string>
     <string name="permission_storage_detail">写真を「Documents/TuttiCam」フォルダに保存します</string>
@@ -323,6 +323,8 @@
     <string name="section_photo_info">写真の情報</string>
     <string name="write_location">写真に GPS を書き込む</string>
     <string name="allow_location">位置情報を許可</string>
+    <string name="allow_precise_location">正確な位置情報を許可</string>
+    <string name="approximate_location_note">おおよその位置情報のみ許可されています。近くで撮影した複数の写真に同じ座標が記録される場合があります。</string>
     <string name="write_attitude">ジャイロの姿勢をメタデータに書き込む</string>
     <string name="write_photo_json">写真のジャイロ情報を出力</string>
     <string name="photo_info_note">各端末で許可されている場合のみ有効です。位置情報は写真に書き込まれるだけでアップロードされません。ジャイロ情報は写真と同名の JSON に保存されます。</string>

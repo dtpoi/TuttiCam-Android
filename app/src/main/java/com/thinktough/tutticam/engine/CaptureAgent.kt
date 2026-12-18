@@ -3,6 +3,7 @@ package com.thinktough.tutticam.engine
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.location.Location
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Handler
@@ -162,11 +163,13 @@ class CaptureAgent(
             cameraError = context.getString(R.string.error_camera_permission)
             return
         }
+        if (running) updateLocation()
         applyLens(force = true)
     }
 
     /** 进入后台或离开会话时关闭相机，回到前台由 prepareCamera 重开。 */
     fun suspendCamera() {
+        location.stop()
         main.removeCallbacks(openLatest)
         openToken += 1
         cameraReady = false
@@ -274,7 +277,7 @@ class CaptureAgent(
         if (running) updateLocation()
     }
 
-    private fun updateLocation() {
+    fun updateLocation() {
         if (running && settings.writeLocation && !remoteOnly) location.start() else location.stop()
     }
 
@@ -351,7 +354,9 @@ class CaptureAgent(
         Log.i(TAG, "第 $round 组：%.0f ms 后取帧".format((target - now) * 1000))
         camera.captureAt(MonoClock.toNanos(target), settings.format.includesRaw) { frames, error ->
             // 在编码线程编码和写元数据，多镜头时各张 JSON 互相记下对方文件名。
-            val encoded = frames.map { encode(it, round, target, settings) }
+            // 两个镜头都先按各自的曝光时间取定位，避免第一张编码耗时影响第二张。
+            val places = frames.map { if (settings.writeLocation) location.fixAt(it.timestampNanos) else null }
+            val encoded = frames.mapIndexed { i, frame -> encode(frame, round, settings, places[i]) }
             val prepared = encoded.map { e ->
                 prepare(e, round, hostTime, target, settings, encoded.firstOrNull { it !== e }?.file)
             }
@@ -417,7 +422,7 @@ class CaptureAgent(
     )
 
     /** 按照片格式编码；缺 RAW 或 HEIC 失败时退回 JPEG，并把原因写进 problem。 */
-    private fun encode(frame: CameraEngine.Frame, round: Int, target: Double, settings: CaptureSettings): Encoded {
+    private fun encode(frame: CameraEngine.Frame, round: Int, settings: CaptureSettings, place: Location?): Encoded {
         val lens = frame.lens
         val time = MonoClock.toSeconds(frame.timestampNanos)
         val exposure = frame.exposureNanos?.let { it / 1e9 } ?: camera.exposureSeconds
@@ -426,7 +431,6 @@ class CaptureAgent(
         val orientation = if (lens.kind == LensKind.Front) (lens.sensorOrientation - rotation + 360) % 360
         else (lens.sensorOrientation + rotation) % 360
         val base = CaptureStore.photoBase(round, deviceCode.text, lens.kind.code)
-        val place = if (settings.writeLocation) location.fix else null
         val takenAt = Date(System.currentTimeMillis() - ((MonoClock.now() - time) * 1000).toLong())
         val rotated = orientation % 180 != 0
         val width = if (rotated) frame.height else frame.width

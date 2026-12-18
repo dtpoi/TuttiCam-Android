@@ -1,5 +1,35 @@
 # 更新日志 / Changelog
 
+## v1.4 · 2026-12-18
+
+### 修复
+
+- 修复移动拍摄时多张照片可能反复写入同一组旧坐标的问题。每个镜头按曝光时间匹配定位，曝光前 3 秒内没有有效定位时，照片不写入 GPS。
+
+### 改进
+
+- 拍摄期间更频繁地请求定位，缓慢移动时也能接收更新。
+- 只授予大致位置权限时，设置页会提示附近拍摄的照片可能共享坐标，并提供申请精确定位的入口。
+
+### 安装
+
+下载下方的 `TuttiCam-v1.4.apk` 覆盖安装。需要 Android 9 及以上。
+
+---
+
+#### Fixes
+
+- Fixed an issue where photos taken on the move could reuse old coordinates. Each lens now matches its exposure time to a location fix. Photos omit GPS data if no valid fix was available in the preceding three seconds.
+
+#### Improvements
+
+- The camera requests location updates more often, even when moving slowly.
+- When only approximate location is allowed, Settings explains why nearby photos may share coordinates and offers an option to request precise location.
+
+#### Install
+
+Download `TuttiCam-v1.4.apk` below and install it over the previous release. Requires Android 9 or later.
+
 ## v1.3 · 2026-10-15
 
 ### 新增

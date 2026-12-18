@@ -81,7 +81,11 @@ fun SettingsSheet(model: AppModel, agent: CaptureAgent, onDismiss: () -> Unit) {
     }
     val context = LocalContext.current
     var locationTick by remember { mutableIntStateOf(0) }
-    val locationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { locationTick++ }
+    val locationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        locationTick++
+        agent.updateLocation()
+    }
+    val locationPrecise = remember(locationTick) { agent.location.precise }
     val locationAuthorized = remember(locationTick) { agent.location.authorized }
     var autoHost by remember { mutableStateOf(model.prefs.autoHost) }
     var language by remember { mutableStateOf(AppLanguage.current(context)) }
@@ -114,10 +118,11 @@ fun SettingsSheet(model: AppModel, agent: CaptureAgent, onDismiss: () -> Unit) {
 
             section(R.string.section_photo_info) {
                 SwitchRow(stringResource(R.string.write_location), s.writeLocation, editable) { v -> edit { it.copy(writeLocation = v) } }
-                if (s.writeLocation && !locationAuthorized) {
+                if (s.writeLocation && !locationPrecise) {
+                    if (locationAuthorized) Footer(stringResource(R.string.approximate_location_note))
                     TextButton({
                         locationPermission.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
-                    }, Modifier.padding(horizontal = 12.dp)) { Text(stringResource(R.string.allow_location)) }
+                    }, Modifier.padding(horizontal = 12.dp)) { Text(stringResource(if (locationAuthorized) R.string.allow_precise_location else R.string.allow_location)) }
                 }
                 SwitchRow(stringResource(R.string.write_attitude), s.writeAttitude, editable) { v -> edit { it.copy(writeAttitude = v) } }
                 SwitchRow(stringResource(R.string.write_photo_json), s.writePhotoJSON, editable) { v -> edit { it.copy(writePhotoJSON = v) } }

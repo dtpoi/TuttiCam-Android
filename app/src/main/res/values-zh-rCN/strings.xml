@@ -39,7 +39,7 @@
     <string name="permissions_subtitle">可选的权限不开也能使用，之后可以在系统设置中更改</string>
     <string name="permission_camera">相机</string>
     <string name="permission_camera_detail">拍照需要</string>
-    <string name="permission_location">位置</string>
+    <string name="permission_location">精确位置</string>
     <string name="permission_location_detail">把拍摄地点写进照片的 GPS 信息</string>
     <string name="permission_storage">存储</string>
     <string name="permission_storage_detail">把照片存进“文稿/TuttiCam”文件夹</string>
@@ -323,6 +323,8 @@
     <string name="section_photo_info">照片信息</string>
     <string name="write_location">GPS 写入照片</string>
     <string name="allow_location">允许定位</string>
+    <string name="allow_precise_location">允许精确定位</string>
+    <string name="approximate_location_note">当前只允许大致位置，附近拍摄的多张照片可能会写入相同的经纬度。</string>
     <string name="write_attitude">将陀螺仪姿态写入元数据</string>
     <string name="write_photo_json">输出照片陀螺仪信息</string>
     <string name="photo_info_note">需各设备允许对应权限才生效，位置只写在照片里，不会上传。陀螺仪信息另存为照片同名的 JSON。</string>
