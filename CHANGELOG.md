@@ -1,5 +1,27 @@
 # 更新日志 / Changelog
 
+## v1.5 · 2026-12-28
+
+### 改进
+
+- 精简拍摄设置、关于页、引导页和外接相机的提示，同步更新简体中文、英文和日文。
+- “强制照片同步”会根据当前静止判定模式，说明哪些情况会删除整组照片。拍摄和删片规则保持不变。
+
+### 安装
+
+下载 `TuttiCam-v1.5.apk` 覆盖安装。需要 Android 9 及以上。
+
+---
+
+#### Improvements
+
+- Shortened hints in capture settings, About, onboarding and external camera controls across Simplified Chinese, English and Japanese.
+- The “Force Photo Sync” hint now explains when the selected stillness mode causes an entire round to be deleted. Capture and deletion rules are unchanged.
+
+#### Install
+
+Download `TuttiCam-v1.5.apk` and install it over the previous version. Requires Android 9 or later.
+
 ## v1.4 · 2026-12-18
 
 ### 修复
