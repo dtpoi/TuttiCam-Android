@@ -197,7 +197,12 @@ fun SettingsSheet(model: AppModel, agent: CaptureAgent, onDismiss: () -> Unit) {
 
             section(null) {
                 SwitchRow(stringResource(R.string.force_sync), s.forceSync, editable) { v -> edit { it.copy(forceSync = v) } }
-                Footer(stringResource(if (s.stability == StabilityMode.Off) R.string.force_sync_note_off else R.string.force_sync_note))
+                val note = when {
+                    s.stability == StabilityMode.Off -> R.string.force_sync_note_off
+                    s.hostStillnessOnly -> R.string.force_sync_note_host
+                    else -> R.string.force_sync_note
+                }
+                Footer(stringResource(note))
             }
 
             section(null) {
