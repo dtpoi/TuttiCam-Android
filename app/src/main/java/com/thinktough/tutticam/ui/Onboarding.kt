@@ -32,7 +32,7 @@ import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.LocationOn
-import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.ViewInAr
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.Button
@@ -79,7 +79,7 @@ fun Onboarding(onDone: () -> Unit) {
                             Header(stringResource(R.string.team_title), stringResource(R.string.team_subtitle))
                             Feature(Icons.Rounded.Wifi, R.string.feature_wifi_title, R.string.feature_wifi_detail)
                             Feature(Icons.Rounded.Groups, R.string.feature_mixed_title, R.string.feature_mixed_detail)
-                            Feature(Icons.Rounded.Lock, R.string.feature_local_title, R.string.feature_local_detail)
+                            Feature(Icons.Rounded.PhotoLibrary, R.string.feature_photos_title, R.string.feature_photos_detail)
                         }
                         else -> PermissionsPage()
                     }

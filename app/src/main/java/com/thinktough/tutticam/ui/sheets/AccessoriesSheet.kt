@@ -171,7 +171,6 @@ fun AccessoriesSheet(hub: AccessoryHub, onDismiss: () -> Unit) {
                     }
                 }
             }
-            item(key = "sources") { Footnote(stringResource(R.string.acc_sources_note)) }
             item(key = "insta360") {
                 Notice(Icons.Rounded.Info, stringResource(R.string.acc_insta360), MaterialTheme.colorScheme.onSurfaceVariant)
             }

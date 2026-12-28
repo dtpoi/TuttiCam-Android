@@ -95,8 +95,6 @@ fun AboutSheet(onDismiss: () -> Unit) {
             LinkRow(stringResource(R.string.source_code), Icons.AutoMirrored.Rounded.OpenInNew, value = "GitHub · GPL-3.0") {
                 open(UpdateChecker.REPO_URL)
             }
-            Text(stringResource(R.string.update_note), style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp))
 
             Text(stringResource(R.string.section_legal), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 8.dp))
@@ -104,8 +102,6 @@ fun AboutSheet(onDismiss: () -> Unit) {
             LinkRow(stringResource(R.string.terms_of_service), Icons.AutoMirrored.Rounded.OpenInNew) { open("https://tutticam.com/terms.html") }
             LinkRow(stringResource(R.string.eula), Icons.AutoMirrored.Rounded.OpenInNew) { open("https://tutticam.com/eula.html") }
             LinkRow(stringResource(R.string.contact_us), Icons.Rounded.MailOutline, value = "help@tutticam.com") { open("mailto:help@tutticam.com") }
-            Text(stringResource(R.string.legal_note_android), style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp))
 
             // 列出用到的开源项目，点开是 GitHub 仓库。
             Text(stringResource(R.string.section_open_source), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,

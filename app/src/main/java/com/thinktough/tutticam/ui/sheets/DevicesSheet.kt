@@ -99,8 +99,6 @@ fun DevicesSheet(host: HostCoordinator, onDismiss: () -> Unit) {
                         Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
-                Text(stringResource(R.string.acc_device_note), style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
             }
             item {
                 SheetSectionTitle(stringResource(R.string.recent_rounds), Modifier.padding(top = 12.dp))
